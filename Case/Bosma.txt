@@ -1,7 +1,7 @@
 QORA KORPUS    /    118,9 × 74,9 × 25,4 mm
 
-Base.stl taglik. Cover.stl qopqoq. Ikkalasi ham bosma holatida, millimetrda.
-Rangni STL saqlamaydi. Ikkala detal uchun qora PETG ishlating.
+Base.stl taglik. Cover.stl qopqoq. CableCap.stl kabel qopqog‘i. Uchala detal ham bosma holatida, millimetrda.
+Rangni STL saqlamaydi. Uchala detal uchun qora PETG ishlating.
 Boshlang‘ich sozlama — soplo 0,4 mm, qatlam 0,2 mm, 3–4 perimetr.
 Qopqoq tashqi yuzi stolga qaragan. Matn ichidagi mayda ko‘priklarni va
 taglikdagi vint boshining o‘yiqlarini slicerda tekshiring. Tayanch izlari
@@ -9,7 +9,7 @@ yozuvga tushmasin. Teshiklar va tirqishlardagi qoldiqlarni tozalang.
 
 Korpus.py — Python 3.12, build123d 0.15.0. Nusxasini alohida katalogda
 python Korpus.py bilan ishga tushiring. STEP fayllari yig‘ish koordinatasida.
-Korpus.step ichida ikki detal bor. PCB/Hub.step ni Z bo‘ylab +5,8 mm
+Korpus.step ichida uchta detal bor. PCB/Hub.step ni Z bo‘ylab +5,8 mm
 surib qo‘shing. XY bosh nuqta plataning chap pastki burchagi.
 
 Plata 114 × 70 × 1,6 mm. Yon bo‘shliq 0,45 mm. Mahkamlash teshiklarining
@@ -30,3 +30,25 @@ Portivo A1. J1 va J4 uchun eni 15 mm, Z 4,60–13,60 mm. Taglik labida
 0,95 mm qo‘shimcha o‘yiq bor. J2 va J3 eni 17,5 mm, J5 eni 29,8 mm,
 J6 eni 17,8 mm. Korpusning ichki burchak radiusi 0,75 mm. Keng USB
 g‘iloflari, RJ45 qulfi va SD chiqarish masofasini sinov bosmasida tekshiring.
+
+PC KABELI
+
+Tutqich bilan 143,45 × 74,9 × 25,4 mm. Portivo.step korpus va kabelni
+ko‘rsatadi. PCB, vintlar va J1 ichidagi metall vilka bu modelga kirmaydi.
+Hardware.csv mexanik qismlar ro‘yxati. W1 tayyor 15 sm USB-C erkak–erkak
+passiv data kabeli. Kesilmaydi, payvandlanmaydi. Tashqi uchigacha tutqichdan
+taxminan 117 mm qoladi. Aniq kabel modeli va narxi tasdiqlanmagan.
+
+Chop etishdan oldin J1 ga to‘liq kirgan vilkani o‘lchang. Model taxminlari
+  plastik qism 18 × 13,6 × 7,6 mm, old yuzi PCB chetidan 1,25 mm tashqarida
+  orqa yelka chetdan 19,25 mm, tayanchgacha 0,4 mm erkin yurish
+  egiluvchan qism Ø5,6 mm, sim Ø3,7 mm, kanal Ø6,7 mm.
+Farq bo‘lsa Korpus.py dagi shoulder, carrier va lead o‘lchamlarini moslang.
+Avval tutqichni sinov uchun chop eting. Taglikdagi Ø1,72 mm teshiklarda
+M2 rezba tayyorlang. Qirindini tozalang.
+
+Quvvat uzilganida W1 ning bir uchini J1 ga to‘liq kiriting. Platani kabel
+bilan taglikka qo‘ying. Plastik yelka tayanch ichida tursin. CableCap ni
+ikki M2 × 10 mm vint bilan navbatma-navbat yengil torting. Sim siqilmasin,
+vilka qiyshaymasin. Asosiy qopqoqni o‘rnating. Kabelni almashtirishda
+quvvatni uzing va kichik qopqoqni yeching. Simdan tortmang.

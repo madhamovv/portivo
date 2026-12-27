@@ -75,3 +75,7 @@ Kengroq moslik uchun sodda keyingi reviziya — 5 V / 3 A tashqi manbali self-po
 ## Kutubxona manbalari
 
 KiCad kutubxonasi mualliflarining [footprintlari](https://gitlab.com/kicad/libraries/kicad-footprints) va [3D modellari](https://gitlab.com/kicad/libraries/kicad-packages3D) ishlatildi. Mahalliy nusxalarda maydonlar, chizma qatlamlari va model yo‘llari moslandi. USB-C padlari yuqorida tasvirlanganidek siljitildi. Ushbu kutubxona materiallari va moslangan nusxalari uchun CC BY-SA 4.0 hamda KiCad istisnosi [litsenziya faylida](Hub/LICENSE-KiCad.md) berilgan.
+
+## Biriktirilgan USB-C kabeli
+
+PC uchun [W1 va vintlar](Case/Hardware.csv) PCB BOM narxiga kirmaydi. [Kabelni yig‘ish](Case/Bosma.txt) uchun 15 sm passiv 3 A USB-C data kabeli tanlanadi. U3 hali ham manbaning 3 A e’lonini talab qiladi. Kabel qarshiligini o‘lchab hisobni yangilang.

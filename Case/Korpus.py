@@ -1,4 +1,4 @@
-"""Portivo A1   •   mm, XY origin at PCB lower left, +Z toward lid.
+"""Portivo A1 • captive lead   •   mm, XY origin at PCB lower left, +Z toward lid.
 Python 3.12 / build123d 0.15.
 Run in a separate export folder. STL files are in print orientation.
 """
@@ -58,6 +58,45 @@ def cutwords(s,t,x,y,size,angle=0):
         s-=Pos(x,y)*b.Rot(Z=angle)*cutter
         offset+=size*(len(rows[0])+1)
     return s
+# Split housing for the factory-terminated USB-C plug. Dimensions are
+# a fit target in millimetres, not a measurement of a specific cable.
+yc,zc=34.5,9.13
+shoulder=19.65
+length=shoulder+7.35
+def carrier(cap):
+    # Four-sided capture of the moulded grip, no radial squeeze on the wire.
+    z,h=(zc,6.2) if cap else (0,zc)
+    v=block((-length-2.25)/2,yc,z,length-2.25,18,h)
+    v=b.fillet(v.edges().filter_by(b.Axis.Z),1.25)
+    v-=block(-shoulder/2+.2,yc,zc-4.15,shoulder+.4,14.6,8.3)
+    v-=Pos(-shoulder-3,yc,zc)*b.Rot(Y=90)*b.Cylinder(3.35,10)
+    for y in (yc-5.95,yc+5.95):
+        v-=cyl(-shoulder-3.65,y,z-.1 if cap else 1.6,1.16 if cap else .86,h+.2)
+        if cap:v-=cyl(-shoulder-3.65,y,zc+4.4,2.15,2.2)
+    if not cap:v-=block(-1.2,yc,seam-.15,4.2,22,8)
+    if cap:
+        # Clear the outer face of the main lid.
+        v-=block(-1.2,yc,zc-.1,3.2,22,8)
+    v.label='CableCap' if cap else 'Cradle'
+    v.color=b.Color(ink)
+    return v
+
+def lead():
+    # 150 mm nominal tip to tip, external cable envelope for fit checks.
+    def rounded(x,l,w,h,r):
+        q=block(x,yc,zc-h/2,l,w,h)
+        return b.fillet(q.edges().filter_by(b.Axis.X),r)
+    grip=rounded(-10.25,18,13.6,7.6,2)
+    grip+=rounded(-128.15,18,13.6,7.6,2)
+    grip+=Pos(-69.2,yc,zc)*b.Rot(Y=90)*b.Cylinder(1.85,100.1)
+    for x in (-22.65,-115.75):
+        grip+=Pos(x,yc,zc)*b.Rot(Y=90)*b.Cylinder(2.8,7)
+    grip.color=b.Color('#232528');grip.label='Cable'
+    tip=rounded(-140.45,6.8,8.25,2.4,1.18)-rounded(-141,6.5,7.65,1.8,.88)
+    tip.color=b.Color('#bbbbbc');tip.label='PC plug'
+    # Inner metal mating surfaces omitted for PCB clearance checks.
+    return b.Compound(children=[grip,tip])
+
 def make_base():
     s=shell(0,seam,wall+gap,corner)-shell(floor,seam,gap,inner_corner)
     for x,y in holes:
@@ -70,6 +109,7 @@ def make_base():
     # Vented under the controller and regulator.
     for i in range(8):
         s-=slot(38,17+i*3.8,-.5,19,1.6,3)
+    s+=carrier(False)
     s.label="Base";s.color=b.Color(ink)
     return s
 def make_cover():
@@ -96,12 +136,22 @@ if __name__=='__main__':
         *_,lip,end = openings[key]
         assert c_axis - 4 > lip and c_axis + 4 < end and c_width > 14
     base, cover = make_base(), make_cover()
-    for label,part in [('Base',base), ('Cover',cover)]:
+    cap=carrier(True)
+    for label,part in [('Base',base), ('Cover',cover), ('CableCap',cap)]:
         assert part.is_valid and len(part.solids())==1
         print(label, part.bounding_box(), flush=True)
         b.export_step(part,label+'.step')
         orient = b.Pos(0,H,top)*b.Rot(X=180) if label=='Cover' else b.Pos(0,0,0)
+        if label=="CableCap":orient=b.Pos(0,H,zc+6.2)*b.Rot(X=180)
         b.export_stl(orient*part,label+'.stl',tolerance=.025,angular_tolerance=.12)
-    assembly=b.Compound(children=[base,cover])
+    assembly=b.Compound(children=[base,cover,cap])
     assembly.label='Enclosure'
     b.export_step(assembly,'Korpus.step')
+
+    cable=lead()
+    for i,p in enumerate([base,cover,cap,cable]):
+        for q in [base,cover,cap,cable][:i]:
+            meet=p & q
+            assert not meet or meet.volume<1e-5,(i,meet.volume)
+    b.export_step(b.Compound(children=[assembly,cable]),'Portivo.step')
+    print('Nominal cable envelope, cap, cover, base: no solid overlap')

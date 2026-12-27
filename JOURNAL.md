@@ -32,10 +32,18 @@ A1 adds wider copper on the port supplies and replaces the input switch with a T
 
 The first enclosure check looked at the connector shells. A USB-C plug also has a moulded grip, and the bottom lip of the case can stop that grip before the plug seats. The revised [CAD source](Case/Korpus.py) lowers the lip at both USB-C openings from 5.55 to 4.60 mm. That gives the plug another 0.95 mm without changing the outside shape.
 
-![Black Portivo enclosure with angled ventilation slots, recessed port labels and three front USB openings](Case/Korpus.png)
+![Black Portivo enclosure with angled ventilation slots, recessed port labels and three front USB openings](Journal/original-case.png)
 
 *The two halves are designed for black PETG. The lid keeps just the vents and port labels.*
 
 Both exported meshes were watertight. The [STEP check](Checks/STEP-STL.txt) found no overlap with the board at its nominal position. The SD and Ethernet models are simplified, so a test print still needs to check card ejection, the Ethernet latch and bulky cable grips.
 
 The final [ERC](Checks/ERC.txt) and [DRC](Checks/DRC-refill.txt) reported zero errors or warnings under the configured rules. The [engineering review](Tekshiruv.md) records the outstanding decisions, especially the reader’s supply and card-detect wiring, EEPROM descriptors and power limits. These need to be resolved before fabrication.
+
+## December 27, 2026 · A cable that stays with the hub
+
+The computer end now has a USB-C plug on a short lead. A two-screw cap traps the plastic shoulder of a complete USB-C cable. Removing the cap lets the cable be replaced without soldering. The board still uses J1, so its USB data and CC connections stay unchanged.
+
+![Portivo enclosure render with the captive lead and USB-C host plug on the left](Case/Korpus.png)
+
+The first fit check caught an overlap with the lid. A print check then flagged a 0.35 mm gap at the base. Widening it to 0.85 mm cleared the warning. The [three meshes](Checks/STEP-STL.txt) are closed, but the cable dimensions are assumptions. The next step is to measure a real plug and test whether the shoulder takes the pull before J1 moves.

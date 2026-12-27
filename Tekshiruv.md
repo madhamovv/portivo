@@ -28,3 +28,7 @@ KiCad CLI 10.99 orqali 10.0 formatiga eksportdan keyin [ERC](Checks/ERC.txt) va 
 USB-C oynalarining pastki cheti 0,95 mm tushirildi, ichki burchaklar 0,75 mm radiusga keltirildi. [STEP va STL](Checks/STEP-STL.txt) nominal holatda kesishuv ko‘rsatmadi. Mexanik tolerans va kabel g‘iloflari sinov bosmasini talab qiladi. [Molex chizmasi](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/676/67643/676432911_sd.pdf?inline=) bo‘yicha 0,95/2,30 mm teshiklar va 13,14 mm ekran oralig‘i mos.
 
 **Ishlab chiqarishdan oldin** U2 ilova sxemasini, U11 MAC va quvvat deskriptorlarini, real DC yo‘qotishlarni va USB mosligini hal qiling. [USB-IF tavsiyasi 2-1](https://www.usb.org/sites/default/files/USB_Upstream_Facing_Port_Powered_Hub_White_Paper_Rev%200.8.pdf) Type-C 3 A holati uchun alohida deskriptorlar ko‘rsatadi. LAN9514 da ularni amalga oshirish imkoniyati tasdiqlanmadi. [Quvvat va yig‘ish](Quvvat-va-yigish.md) hamda [sinov rejasi](Sinov-rejasi.md) bo‘yicha ish tuting.
+
+## Biriktirilgan USB-C kabeli
+
+PC tomonida [W1 kabeli va tutqich](Case/Bosma.txt) qo‘shildi. PCB A1 o‘zgarmadi. Nominal kabel va korpus kesishmadi. J1 ichidagi kontaktlar, tortish kuchi va haqiqiy kabel o‘lchamlari tekshirilmagan.

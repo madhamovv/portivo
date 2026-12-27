@@ -35,3 +35,7 @@ Sinovlar hali bajarilmagan. Avval [yig‘ishdan oldingi tekshiruvlar](Quvvat-va-
 | J1 × J4, A1, A2 | | | | | |
 | SD, LAN | | | | | |
 | Birgalikdagi yuk va uyqu | | | | | |
+
+## Biriktirilgan USB-C kabeli
+
+W1 kabelini alohida USB testerda tekshiring. Quvvatsiz yig‘mada yengil tortib, tutqich yukni olishini va J1 siljimasligini kuzating. Keyin nazoratli manbada tashqi vilkani ikkala yo‘nalishda sinang. Yuk ostida manba va J1 orasidagi kuchlanish farqini yozing. Kabel qizisa yoki aloqa uzilsa sinovni to‘xtating.
