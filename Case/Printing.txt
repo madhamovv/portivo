@@ -1,0 +1,43 @@
+Portivo A2 | Black PETG | Dimensions in millimetres
+
+Body 118.9 × 74.9 × 25.4. With clamp 134.45 × 74.9 × 25.4.
+Run Enclosure.py with Python 3.12 and build123d 0.15 in a separate
+export folder. Enclosure.step contains three printed parts. Portivo.step
+adds the nominal cable envelope. Add PCB/Hub.step at Z +5.8 with XY origin
+at the lower left of the board. Screws, stripped wires and solder are omitted.
+
+Print Base, Cover and CableCap in the supplied STL orientations. Use black
+filament, a 0.4 mm nozzle, 0.2 mm layers and 3–4 perimeters. Inspect bridges,
+vent slots, recessed lettering and screw pockets in the slicer. Clear debris.
+Test print the clamp and openings before committing to a full enclosure.
+
+The 114 × 70 × 1.6 board has 0.45 side clearance and four Ø2.7 holes
+4 from each edge. Upper posts leave 0.15 nominal clearance. Test the USB
+plug grips, Ethernet latch and full-size SD travel. J4 and cable openings
+are 15 wide at Z 4.60–13.60. J2/J3 are 17.5 wide, J5 29.8 and J6 17.8.
+
+W1 requires a male USB-C plug, open tails, USB 2.0 HS data, 3 A rating and
+a separate CC conductor. No built-in Rp or Rd. Never tie VCONN to CC.
+The assumed length from PCB edge to plug tip is 150. Verify the part,
+shield termination and dimensions before ordering. See Hardware.csv.
+
+Top view with Ethernet at upper left. J1 lands from top to bottom
+  CC   5   CC1       Plug CC to U3 internal Rd
+  G    1   GND       Power return
+  D-   2   UP_M      USB data
+  D+   3   UP_P      USB data
+  5V   4   VBUS_IN   Host supply
+
+Identify wires with a breakout and meter. A four-wire cable lacks CC.
+Insulate the drain pending EMC review. Hand solder after reflow with power
+removed. Maintain pair twist up to the lands. Inspect for stray strands,
+excess exposed copper and bridges under magnification.
+
+Assumed jacket Ø3.7 in Ø4.4 channel. A fixed Ø7 × 5 collar sits in a
+Ø7.8 × 5.6 pocket centred 7.85 outside the board edge. A smooth cable will
+slip. Adjust carrier and lead in Enclosure.py to match measured hardware.
+Tap Ø1.72 pilots for M2 before installation. Remove chips. Seat the board
+and collar without loading the joints. Fit CableCap with two M2 × 10 screws.
+Check that gentle pulling loads the collar without crushing the jacket.
+Test Ø2.15 pilots for M2.5 on scrap. Fit four M2.5 × 12 low-head screws
+from below in diagonal order. Tighten lightly. Fit remains unverified.

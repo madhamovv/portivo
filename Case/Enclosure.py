@@ -147,7 +147,7 @@ if __name__=='__main__':
         b.export_stl(orient*part,label+'.stl',tolerance=.025,angular_tolerance=.12)
     assembly=b.Compound(children=[base,cover,cap])
     assembly.label='Enclosure'
-    b.export_step(assembly,'Korpus.step')
+    b.export_step(assembly,'Enclosure.step')
 
     cable=lead()
     for i,p in enumerate([base,cover,cap,cable]):
