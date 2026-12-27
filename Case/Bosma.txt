@@ -1,0 +1,32 @@
+QORA KORPUS    /    118,9 × 74,9 × 25,4 mm
+
+Base.stl taglik. Cover.stl qopqoq. Ikkalasi ham bosma holatida, millimetrda.
+Rangni STL saqlamaydi. Ikkala detal uchun qora PETG ishlating.
+Boshlang‘ich sozlama — soplo 0,4 mm, qatlam 0,2 mm, 3–4 perimetr.
+Qopqoq tashqi yuzi stolga qaragan. Matn ichidagi mayda ko‘priklarni va
+taglikdagi vint boshining o‘yiqlarini slicerda tekshiring. Tayanch izlari
+yozuvga tushmasin. Teshiklar va tirqishlardagi qoldiqlarni tozalang.
+
+Korpus.py — Python 3.12, build123d 0.15.0. Nusxasini alohida katalogda
+python Korpus.py bilan ishga tushiring. STEP fayllari yig‘ish koordinatasida.
+Korpus.step ichida ikki detal bor. PCB/Hub.step ni Z bo‘ylab +5,8 mm
+surib qo‘shing. XY bosh nuqta plataning chap pastki burchagi.
+
+Plata 114 × 70 × 1,6 mm. Yon bo‘shliq 0,45 mm. Mahkamlash teshiklarining
+markazlari chetlardan 4 mm, Ø2,7 mm. PCB pastki yuzi Z=5,8 mm. Yuqori
+ustunlar platadan 0,15 mm baland. Qopqoqni tushirishdan oldin barcha
+ulagichlarni oynalar bilan tekislang.
+
+4 dona M2,5 × 12 mm, kallagi Ø5,5 mm dan kichik, balandligi ≤2,2 mm
+bo‘lgan past kallakli vint mo‘ljallangan. Bosma detalda Ø2,15 mm pilot
+teshikni test nusxasida sinang, kerak bo‘lsa M2,5 rezba kesing. Taglik
+tomonidan diagonal tartibda yengil torting. Vint va bosma qatlamlarning
+haqiqiy toleransi tekshirilmagan.
+
+PC — kompyuterga. A1, A2 — USB-A. C — USB-C qurilma. LAN — Ethernet.
+SD — to‘liq o‘lchamli SD. Tirqishlarni yopmang.
+
+Portivo A1. J1 va J4 uchun eni 15 mm, Z 4,60–13,60 mm. Taglik labida
+0,95 mm qo‘shimcha o‘yiq bor. J2 va J3 eni 17,5 mm, J5 eni 29,8 mm,
+J6 eni 17,8 mm. Korpusning ichki burchak radiusi 0,75 mm. Keng USB
+g‘iloflari, RJ45 qulfi va SD chiqarish masofasini sinov bosmasida tekshiring.

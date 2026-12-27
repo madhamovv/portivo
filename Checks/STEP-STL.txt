@@ -1,0 +1,6 @@
+Base watertight True shells 1 volume mm3 20230.13
+Cover watertight True shells 1 volume mm3 33374.33
+Checking STEP interference at nominal position
+PCB bbox: -2.190000000000003 <= x <= 114.85, -2.0900000000000025 <= y <= 70.0, 3.6185817585469287 <= z <= 20.915 983
+Base candidates 3 interferences 0 common volume mm3 0
+Cover candidates 15 interferences 0 common volume mm3 0
