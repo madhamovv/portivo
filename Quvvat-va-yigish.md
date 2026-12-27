@@ -1,4 +1,4 @@
-# Portivo · A1 muhandislik namunasi
+# Portivo · A2 muhandislik namunasi
 
 **Ishlab chiqarishga ruxsat berilmagan.** Fayllar fizik prototip oldidan ko‘rib chiqish uchun. Gerberlar mavjudligi buyurtma uchun tayyorlikni anglatmaydi. Uchta ochiq masala — SD o‘quvchi ilova sxemasi, USB quvvat deskriptorlari va VBUS yo‘qotishlari.
 
@@ -14,7 +14,7 @@
 | SD | U2 P5, J5 | GL823K-HCY04, U10 TPS2553 orqali 5 V, karta U2 PMOS pinidan |
 | LAN | J6 | 10/100 BASE-T, ichki transformator, R6–R9 49,9 Ω, markaziy chiqishlar R10 orqali V33A ga. PoE yo‘q. |
 
-J1 va J4 da A6/B6 bir xil D+, A7/B7 bir xil D−. CC1 va CC2 mustaqil. Ikkala yo‘nalish uchun USB 2.0 simlari mavjud. U3 va U9 ichki CC tugatishlariga tashqi Rd/Rp qo‘shilmaydi. SBU ochiq. USB PD, VCONN, video, LED va noutbukni quvvatlash ko‘zda tutilmagan. USB ma’lumot uzata oladigan oddiy passiv C–C kabel ishlating.
+J4 da A6/B6 bir xil D+, A7/B7 bir xil D−. CC1 va CC2 mustaqil. Ikkala yo‘nalish uchun USB 2.0 simlari mavjud. U3 va U9 ichki CC tugatishlariga tashqi Rd/Rp qo‘shilmaydi. SBU ochiq. USB PD, VCONN, video, LED va noutbukni quvvatlash ko‘zda tutilmagan. J1 sim maydonchalari uchun [W1 ulanishi](Case/Bosma.txt) bo‘yicha ishlang. Vilkaning yagona CC simi J1.5 orqali U3 CC1 ga boradi. U3 CC2 faqat D4 ga ulangan.
 
 U4 kirishdan 3,3 V AUX33 hosil qiladi. [TUSB320LAI, 3-jadval](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf) bo‘yicha faqat OUT1 va OUT2 past bo‘lganda U5 NOR kaliti U6 ni yoqadi. 3 A imkoniyati CC orqali bildirilishi kerak. Default va 1,5 A manbada asosiy plata o‘chiq qolishi loyihalangan. Ulanish, e’lon o‘zgarishi va uzilish paytidagi qisqa impulslarni tekshirish kerak. Bu sxemada VBUS pastlashiga alohida 4,75 V uzgich yo‘q.
 
@@ -61,16 +61,16 @@ Kengroq moslik uchun sodda keyingi reviziya — 5 V / 3 A tashqi manbali self-po
 1. **U2.** Genesys Logic r1.04, 3.1-jadval va 6.1-rasmda SSOP16, 0,635 mm, D+/D−, karta pinlari va PMOS tekshirildi. Hujjatda HCY04 uchun to‘liq ilova sxemasi yo‘q. 9 va 13-pinlar alohida kondensatorli, bir-biriga ulanmagan. 11-pin GPIO faol-past karta detektori deb qabul qilindi. Shu ikki qarorni, R21–R25 pull-up qiymatlarini va J5 CP/SW tartibini ishlab chiqaruvchining tasdiqlangan sxemasi bilan tekshirmasdan buyurtma bermang. J5 WP ishlatilmaydi. Kartaning yozuvdan himoya kalitiga tayanmang.
 2. **U11.** LAN9514 zavod qiymati CFG1 = 0x9B self-powered. Bo‘sh EEPROM bilan doimiy konfiguratsiya to‘g‘ri bo‘lmaydi. [93LC66A](https://ww1.microchip.com/downloads/en/devicedoc/21795d.pdf) x8 uchun alohida dasturlagichda DS00002306A §3 bo‘yicha tekshirilgan tasvir yozilishi kerak. Klassik USB uchun CFG1 0x1B bu yukda yaroqsiz. Tekshiriladigan boshqa maydonlar, CFG2 0x18, NRD 0x22 (ichki Ethernet va P5), 0x00 manzilidagi belgi 0xA5. 0x01…06 ga noyob MAC kerak. 0x2D va 0x2F 2 mA birlikda, ichki funksiyalar deskriptorlari va haqiqiy yuk bilan solishtiriladi. Klassik USB 2.0 500 mA rejimi yuqoridagi yukni ifodalay olmaydi. CC e’loni buni avtomatik tuzatmaydi. Hostning quvvat ajratishi va suspend rejimi ochiq masala. Tayyor yoziladigan EEPROM binari berilmadi.
 3. **PCB.** 1,6 mm FR4, ENIG. F.Cu 35 µm, In1 GND 17,5 µm, In2 quvvat 17,5 µm, B.Cu 35 µm. Dielektriklar 0,115 / 1,265 / 0,115 mm, taxminiy εr 4,2. USB uchun 0,17/0,17 mm, MDI uchun 0,15/0,20 mm chiziq/oraliq mo‘ljali. Barcha juftlar F.Cu da via ishlatmasdan yotqizilgan. Checks/Pairs.csv dagi sonlar mis segmentlari yig‘indisi, Type-C da ikkala kontakt ham kiradi. Burilishlar, terminatsiyalar va MDI uzunlik tenglashgan joylarda oraliq o‘zgaradi. [AN19.20](https://ww1.microchip.com/downloads/en/AppNotes/en562751.pdf) tavsiya etgan 7,62 mm ajratish hamma joyda ta’minlanmagan. 90/100 Ω, qaytish yo‘li, juftlararo ta’sir va zavodning real qatlamlari maydon hisoblagichida tasdiqlanmagan. [JLCPCB imkoniyatlari](https://jlcpcb.com/capabilities/Capab) umumiy yo‘nalish beradi. Bu loyiha uchun alohida zavod DFM tekshiruvi olinmagan.
-4. **Korpus va ulagichlar.** J1/J4 [GCT](https://gct.co/files/drawings/usb4105.pdf), J2/J3 [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/676/67643/676432911_sd.pdf?inline=), J5 [Hirose](https://www.hirose.com/product/p/CL0609-0004-8-82), J6 [Würth chizmasi](https://www.rxelectronics.sg/datasheet/7a/7499010001A.pdf). J1/J4 quvvat va GND maydonchalari NPTH dan bo‘shliq uchun 0,015 mm ichkariga surilgan. Molex teshik va chet masofalari, barcha passiv padlar va pastaning hajmi ishlab chiqaruvchining har bir toleransi bilan to‘liq solishtirilmagan. 1:1 shablon tekshiruvi kerak. J1–J4 3D shakllari KiCad kutubxonasidan. J5, J6 va elektron qismlar soddalashtirilgan. STEP tekshiruvi kabel g‘ilofi, RJ45 qulfi, SD itarish masofasi, vint va bosma deformatsiyasini qamramaydi.
+4. **Korpus va ulagichlar.** J4 [GCT](https://gct.co/files/drawings/usb4105.pdf), J2/J3 [Molex](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/676/67643/676432911_sd.pdf?inline=), J5 [Hirose](https://www.hirose.com/product/p/CL0609-0004-8-82), J6 [Würth chizmasi](https://www.rxelectronics.sg/datasheet/7a/7499010001A.pdf). J4 quvvat va GND maydonchalari NPTH dan bo‘shliq uchun 0,015 mm ichkariga surilgan. Molex teshik va chet masofalari, barcha passiv padlar va pastaning hajmi ishlab chiqaruvchining har bir toleransi bilan to‘liq solishtirilmagan. 1:1 shablon tekshiruvi kerak. J2–J4 3D shakllari KiCad kutubxonasidan. J5, J6 va elektron qismlar soddalashtirilgan. STEP tekshiruvi kabel g‘ilofi, RJ45 qulfi, SD itarish masofasi, vint va bosma deformatsiyasini qamramaydi.
 
 ## Qisqa yig‘ish tartibi
 
 - Hub/Hub.kicad_pro ni KiCad 10 da oching. Mahalliy Hub.pretty, Fab.kicad_sym va Models yonida qolsin. 10.99.0 CLI ning 10.0 formatiga eksporti ishlatildi. Qayta o‘qish, ERC, DRC, zonalarni qayta to‘ldirish va sxema mosligi shu CLI da tekshirildi. Barqaror desktop versiyada ochish alohida sinalmadi.
-- Kamida U1, U3, U6, U7, U9, J1 va J4 uchun trafaret, reflow va mikroskop tavsiya etiladi. U1 markazida GND ga 36 via bor. Via ichiga qalay oqib ketmasligi uchun zavod bilan to‘ldirib qoplash, pasta bo‘linishi va termik kontaktni tasdiqlang. Kichik DFN ostidagi vialarni ham tekshiring.
+- Kamida U1, U3, U6, U7, U9 va J4 uchun trafaret, reflow va mikroskop tavsiya etiladi. U1 markazida GND ga 36 via bor. Via ichiga qalay oqib ketmasligi uchun zavod bilan to‘ldirib qoplash, pasta bo‘linishi va termik kontaktni tasdiqlang. Kichik DFN ostidagi vialarni ham tekshiring.
 - Avval past SMD qismlar, QFN va boshqaruvchilar, keyin ulagichlar va balandroq qismlar. Har bir elementning reflow chekloviga amal qiling. U11 ni oldindan dasturlang. Qutbli C30…32 ning musbat tomoni pad 1. D1…D28 pin 1 signal, pin 2 GND. Hub-pos.csv koordinatalari chap pastki burchakdan. Joylashtirish mashinasida aylanish va pin 1 ni tekshiring.
 - Quvvatsiz ko‘rikdan keyin Sinov-rejasi.md bo‘yicha ochiq platani tekshiring. Oxirida Case/Bosma.txt bo‘yicha korpusni yoping.
 
-**BOM** — 38 model, 120 dona. PCB Parts qidiruvida 107 dona uchun qisman 35,9007 USD. Narx pog‘onasi, mavjudlik va valyutani sotuvchida tasdiqlang. Plata, yig‘ish, mexanika va yetkazish kiritilmagan. Sotuv havolalari katalog qidiruvi uchun.
+**BOM** — 38 model, 119 dona. PCB Parts qidiruvida 106 dona uchun qisman 34,8288 USD. Narx pog‘onasi, mavjudlik va valyutani sotuvchida tasdiqlang. Plata, yig‘ish, mexanika va yetkazish kiritilmagan. Sotuv havolalari katalog qidiruvi uchun.
 
 ## Kutubxona manbalari
 
@@ -78,4 +78,4 @@ KiCad kutubxonasi mualliflarining [footprintlari](https://gitlab.com/kicad/libra
 
 ## Biriktirilgan USB-C kabeli
 
-PC uchun [W1 va vintlar](Case/Hardware.csv) PCB BOM narxiga kirmaydi. [Kabelni yig‘ish](Case/Bosma.txt) uchun 15 sm passiv 3 A USB-C data kabeli tanlanadi. U3 hali ham manbaning 3 A e’lonini talab qiladi. Kabel qarshiligini o‘lchab hisobni yangilang.
+PC uchun [W1 va vintlar](Case/Hardware.csv) PCB BOM narxiga kirmaydi. [Kabelni yig‘ish](Case/Bosma.txt) uchun 15 sm 3 A USB-C erkak, ochiq uchli, CC simli data kabeli tanlanadi. U3 hali ham manbaning 3 A e’lonini talab qiladi. Kabel qarshiligini o‘lchab hisobni yangilang.

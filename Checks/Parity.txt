@@ -1,12 +1,4 @@
-src 109 schematic, BOM, PCB MPN + footprint, XY position, model presence OK
-UP In1 GND gap projection mm (both centerlines, incl PTH endpoints) 0.0
-P2 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.001
-P3 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.001
-P4 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 0.0
-P5 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 0.0
-TX In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.2623
-RX In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.0754
-A1 120 schematic, BOM, PCB MPN + footprint, XY position, model presence OK
+A2 (J1 bare copper excluded) 119 schematic, BOM, PCB MPN + footprint, XY position, model presence OK
 UP In1 GND gap projection mm (both centerlines, incl PTH endpoints) 0.0
 P2 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.001
 P3 In1 GND gap projection mm (both centerlines, incl PTH endpoints) 2.001

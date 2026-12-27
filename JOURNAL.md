@@ -10,7 +10,7 @@ Three external USB sockets, a card reader and Ethernet look like five jobs for a
 
 That made the layout possible with one hub chip. Ports 2 and 3 go to the two USB-A sockets along the front edge. Port 4 goes to the USB-C socket beside them. Port 5 stays on the board and connects to the GL823K reader next to the SD slot.
 
-![Top view of the Portivo board, with Ethernet and the host socket on the left, three USB outputs along the bottom and the SD slot on the right](PCB/Hub.png)
+![Top view of the Portivo board, with Ethernet and the host socket on the left, three USB outputs along the bottom and the SD slot on the right](Journal/board-a1.png)
 
 *The later A1 render shows the port arrangement. U1 is the hub, and U2 sits just to the left of the SD slot.*
 
@@ -44,6 +44,16 @@ The final [ERC](Checks/ERC.txt) and [DRC](Checks/DRC-refill.txt) reported zero e
 
 The computer end now has a USB-C plug on a short lead. A two-screw cap traps the plastic shoulder of a complete USB-C cable. Removing the cap lets the cable be replaced without soldering. The board still uses J1, so its USB data and CC connections stay unchanged.
 
-![Portivo enclosure render with the captive lead and USB-C host plug on the left](Case/Korpus.png)
+![Portivo enclosure render with the captive lead and USB-C host plug on the left](Journal/socket-cable.png)
 
 The first fit check caught an overlap with the lid. A print check then flagged a 0.35 mm gap at the base. Widening it to 0.85 mm cleared the warning. The [three meshes](Checks/STEP-STL.txt) are closed, but the cable dimensions are assumptions. The next step is to measure a real plug and test whether the shoulder takes the pull before J1 moves.
+
+## December 27, 2026 · Soldering the lead directly to A2
+
+The host receptacle took up space inside the cable clamp. A2 replaces it with four solder lands for ground, D−, D+ and 5 V. A separate CC land connects the plug to the current detector. A four-wire lead would leave that detector without a signal.
+
+![J1 solder pads beside the input protection and U3](Journal/wire-pads.png)
+
+Both data traces measure 38.603 mm from pad centre to controller pad centre in the layout. The stripped wires still need a signal integrity check. The shorter clamp now relies on a moulded collar on the lead. Its fit and pull strength remain untested.
+
+![Enclosure with the shorter collar clamp](Case/Korpus.png)

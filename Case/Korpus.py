@@ -1,4 +1,4 @@
-"""Portivo A1 • captive lead   •   mm, XY origin at PCB lower left, +Z toward lid.
+"""Portivo A2 • soldered lead   •   mm, XY origin at PCB lower left, +Z toward lid.
 Python 3.12 / build123d 0.15.
 Run in a separate export folder. STL files are in print orientation.
 """
@@ -12,7 +12,7 @@ inner_corner = .75
 floor,bottom,board,roof,top = 2.0,5.8,1.6,23.,25.4
 seam=5.55
 # Openings in assembly coordinates (x, y, cutter length, cutter width, lip, lintel).
-# J1 and J4 need relief below the split line for full plug insertion.
+# J1 lead exit and J4 plug relief.
 c_width, c_lip = 15.0, 4.6
 openings={
     "J1": (-1,34.5,6,c_width,c_lip,13.6),
@@ -61,15 +61,15 @@ def cutwords(s,t,x,y,size,angle=0):
 # Split housing for the factory-terminated USB-C plug. Dimensions are
 # a fit target in millimetres, not a measurement of a specific cable.
 yc,zc=34.5,9.13
-shoulder=19.65
+shoulder=10.65
 length=shoulder+7.35
 def carrier(cap):
     # Four-sided capture of the moulded grip, no radial squeeze on the wire.
     z,h=(zc,6.2) if cap else (0,zc)
     v=block((-length-2.25)/2,yc,z,length-2.25,18,h)
     v=b.fillet(v.edges().filter_by(b.Axis.Z),1.25)
-    v-=block(-shoulder/2+.2,yc,zc-4.15,shoulder+.4,14.6,8.3)
-    v-=Pos(-shoulder-3,yc,zc)*b.Rot(Y=90)*b.Cylinder(3.35,10)
+    v-=Pos(-7.85,yc,zc)*b.Rot(Y=90)*b.Cylinder(3.9,5.6)
+    v-=Pos(-9,yc,zc)*b.Rot(Y=90)*b.Cylinder(2.2,20)
     for y in (yc-5.95,yc+5.95):
         v-=cyl(-shoulder-3.65,y,z-.1 if cap else 1.6,1.16 if cap else .86,h+.2)
         if cap:v-=cyl(-shoulder-3.65,y,zc+4.4,2.15,2.2)
@@ -82,19 +82,20 @@ def carrier(cap):
     return v
 
 def lead():
-    # 150 mm nominal tip to tip, external cable envelope for fit checks.
+    # 150 mm nominal board edge to tip, external cable envelope for fit checks.
     def rounded(x,l,w,h,r):
         q=block(x,yc,zc-h/2,l,w,h)
         return b.fillet(q.edges().filter_by(b.Axis.X),r)
-    grip=rounded(-10.25,18,13.6,7.6,2)
-    grip+=rounded(-128.15,18,13.6,7.6,2)
-    grip+=Pos(-69.2,yc,zc)*b.Rot(Y=90)*b.Cylinder(1.85,100.1)
-    for x in (-22.65,-115.75):
-        grip+=Pos(x,yc,zc)*b.Rot(Y=90)*b.Cylinder(2.8,7)
+    def barrel(x,r,l):
+        return Pos(x,yc,zc)*b.Rot(Y=90)*b.Cylinder(r,l)
+    grip=rounded(-134.3,18,13.6,7.6,2)
+    grip+=barrel(-121.9,2.8,7)
+    grip+=barrel(-60.55,1.85,116.5)
+    grip+=barrel(-7.85,3.5,5)
     grip.color=b.Color('#232528');grip.label='Cable'
-    tip=rounded(-140.45,6.8,8.25,2.4,1.18)-rounded(-141,6.5,7.65,1.8,.88)
+    tip=rounded(-146.6,6.8,8.25,2.4,1.18)-rounded(-147.15,6.5,7.65,1.8,.88)
     tip.color=b.Color('#bbbbbc');tip.label='PC plug'
-    # Inner metal mating surfaces omitted for PCB clearance checks.
+    # Stripped conductors and solder fillets omitted.
     return b.Compound(children=[grip,tip])
 
 def make_base():

@@ -502,7 +502,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "J1_USB4105-GF-A"
+	(symbol "J1_WirePads"
 		(pin_names
 			(offset 0.7)
 		)
@@ -512,7 +512,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J"
-			(at 0 13.97 0)
+			(at 0 6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -521,8 +521,8 @@
 				)
 			)
 		)
-		(property "Value" "J1_USB4105-GF-A"
-			(at 0 -13.97 0)
+		(property "Value" "J1_WirePads"
+			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -575,10 +575,10 @@
 				)
 			)
 		)
-		(symbol "J1_USB4105-GF-A_0_1"
+		(symbol "J1_WirePads_0_1"
 			(rectangle
-				(start -13.97 12.7)
-				(end 13.97 -12.7)
+				(start -10.16 5.08)
+				(end 10.16 -5.08)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -588,9 +588,9 @@
 				)
 			)
 		)
-		(symbol "J1_USB4105-GF-A_1_1"
+		(symbol "J1_WirePads_1_1"
 			(pin power_out line
-				(at -17.78 10.16 0)
+				(at -13.97 2.54 0)
 				(length 3.81)
 				(name "GND"
 					(effects
@@ -599,7 +599,43 @@
 						)
 					)
 				)
-				(number "A1"
+				(number "1"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -13.97 0 0)
+				(length 3.81)
+				(name "D-"
+					(effects
+						(font
+							(size 0.98 0.98)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -13.97 -2.54 0)
+				(length 3.81)
+				(name "D+"
+					(effects
+						(font
+							(size 0.98 0.98)
+						)
+					)
+				)
+				(number "3"
 					(effects
 						(font
 							(size 0.92 0.92)
@@ -608,7 +644,7 @@
 				)
 			)
 			(pin power_out line
-				(at -17.78 7.62 0)
+				(at 13.97 2.54 180)
 				(length 3.81)
 				(name "VBUS"
 					(effects
@@ -617,7 +653,7 @@
 						)
 					)
 				)
-				(number "A4"
+				(number "4"
 					(effects
 						(font
 							(size 0.92 0.92)
@@ -626,268 +662,16 @@
 				)
 			)
 			(pin passive line
-				(at -17.78 5.08 0)
+				(at 13.97 0 180)
 				(length 3.81)
-				(name "CC1"
+				(name "CC"
 					(effects
 						(font
 							(size 0.98 0.98)
 						)
 					)
 				)
-				(number "A5"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -17.78 2.54 0)
-				(length 3.81)
-				(name "DP1"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "A6"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -17.78 0 0)
-				(length 3.81)
-				(name "DM1"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "A7"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -17.78 -2.54 0)
-				(length 3.81)
-				(name "SBU1"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "A8"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -17.78 -5.08 0)
-				(length 3.81)
-				(name "VBUS"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "A9"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -17.78 -7.62 0)
-				(length 3.81)
-				(name "GND"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "A12"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 2.54 180)
-				(length 3.81)
-				(name "GND"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B1"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 0 180)
-				(length 3.81)
-				(name "VBUS"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B4"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -17.78 -10.16 0)
-				(length 3.81)
-				(name "CC2"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B5"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 10.16 180)
-				(length 3.81)
-				(name "DP2"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B6"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 7.62 180)
-				(length 3.81)
-				(name "DM2"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B7"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 17.78 5.08 180)
-				(length 3.81)
-				(name "SBU2"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B8"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -2.54 180)
-				(length 3.81)
-				(name "VBUS"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B9"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -5.08 180)
-				(length 3.81)
-				(name "GND"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "B12"
-					(effects
-						(font
-							(size 0.92 0.92)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 17.78 -7.62 180)
-				(length 3.81)
-				(name "SHIELD"
-					(effects
-						(font
-							(size 0.98 0.98)
-						)
-					)
-				)
-				(number "SH"
+				(number "5"
 					(effects
 						(font
 							(size 0.92 0.92)
