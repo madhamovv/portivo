@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="484" viewBox="0 0 920 484" font-family="DejaVu Sans, sans-serif" fill="#142f36"><rect width="920" height="484" rx="16" fill="#f4f8f6"/>
+<text x="44" y="45" font-size="28" text-anchor="start" fill="#142f36" font-weight="700">Voltage at the SD reader</text>
+<text x="44" y="75" font-size="17" text-anchor="start" fill="#142f36" font-weight="400">DC model  /  5.00 V input  /  equal loads on both USB-A ports and USB-C</text>
+<path d="M100 386.0 L850 386.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="391.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.60 V</text>
+<path d="M100 341.0 L850 341.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="346.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.65 V</text>
+<path d="M100 296.0 L850 296.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="301.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.70 V</text>
+<path d="M100 251.0 L850 251.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="256.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.75 V</text>
+<path d="M100 206.0 L850 206.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="211.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.80 V</text>
+<path d="M100 161.0 L850 161.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="166.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.85 V</text>
+<path d="M100 116.0 L850 116.0" stroke="#cededb" stroke-width="1" stroke-dasharray="none"/>
+<text x="84" y="121.0" font-size="14" text-anchor="end" fill="#142f36" font-weight="400">4.90 V</text>
+<text x="100.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">0</text>
+<text x="250.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">100</text>
+<text x="400.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">200</text>
+<text x="550.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">300</text>
+<text x="700.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">400</text>
+<text x="850.0" y="414" font-size="15" text-anchor="middle" fill="#142f36" font-weight="400">500</text>
+<text x="475" y="453" font-size="17" text-anchor="middle" fill="#142f36" font-weight="400">Current per external port (mA)</text>
+<path d="M100 251.0 L850 251.0" stroke="#b04824" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="837" y="239" font-size="16" text-anchor="end" fill="#a43c20" font-weight="700">4.75 V minimum</text>
+<path d="M100 153.35 L850 369.35" stroke="#03756c" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="100.0" cy="153.35" r="6" fill="#03756c"/>
+<circle cx="250.0" cy="196.55" r="6" fill="#03756c"/>
+<text x="262.0" y="183.55" font-size="16" text-anchor="start" fill="#04655e" font-weight="700">4.811 V</text>
+<circle cx="475.0" cy="261.35" r="6" fill="#03756c"/>
+<text x="487.0" y="290.35" font-size="16" text-anchor="start" fill="#04655e" font-weight="700">4.739 V</text>
+<circle cx="700.0" cy="326.15" r="6" fill="#03756c"/>
+<circle cx="850.0" cy="369.35" r="6" fill="#03756c"/>
+<text x="840.0" y="356.35" font-size="16" text-anchor="end" fill="#04655e" font-weight="700">4.619 V</text>
+</svg>
